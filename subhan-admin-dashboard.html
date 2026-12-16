@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Tariq &amp; Brothers Transport Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #1568D6;
+      --primary-dark: #0d4fa8;
+      --accent: #00c6ff;
+      --navy: #0a1628;
+      --navy-mid: #0f2040;
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --text: #0a1628;
+      --muted: #6b82a8;
+      --border: rgba(21,104,214,0.14);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: linear-gradient(180deg, #071120 0%, #0a1628 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 100;
+      overflow-y: auto;
+      border-right: 1px solid rgba(0,198,255,0.15);
+      transition: transform 0.3s ease;
+    }
+    .sb-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 14px;
+    }
+    .sb-logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,198,255,0.3);
+    }
+    .sb-logo-title { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.2; }
+    .sb-logo-title span { color: var(--accent); }
+    .sb-logo-sub { font-size: 0.68rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sb-section-title {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.42);
+      padding: 10px 12px 6px;
+      font-weight: 700;
+    }
+    .sb-menu { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .sb-link {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      text-align: left;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .sb-link i { width: 18px; text-align: center; font-size: 0.95rem; }
+    .sb-link:hover { background: rgba(255,255,255,0.08); color: white; }
+    .sb-link.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(21,104,214,0.4);
+    }
+    .sb-badge {
+      margin-left: auto;
+      background: rgba(0,198,255,0.2);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+    .sb-footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 14px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-back-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 11px;
+      color: white;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .sb-back-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      margin-left: 270px;
+      padding: 26px 30px;
+      max-width: calc(100% - 270px);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      background: var(--card);
+      padding: 16px 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(21,104,214,0.06);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .mobile-nav-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .topbar h1 { font-family: 'Poppins', sans-serif; font-size: 1.28rem; font-weight: 800; color: var(--navy); }
+    .topbar-sub { font-size: 0.78rem; color: var(--muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      background: #e8f1fd;
+      color: var(--primary);
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 14px rgba(21,104,214,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,104,214,0.4); }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #e8f1fd; }
+    .btn-sm { padding: 7px 12px; font-size: 0.75rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--navy);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(10,22,40,0.35);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.86rem; font-weight: 600;
+      z-index: 9999;
+      opacity: 0; transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(21,104,214,0.06);
+      transition: transform 0.25s ease;
+    }
+    .kpi-card:hover { transform: translateY(-4px); }
+    .kpi-icon {
+      width: 50px; height: 50px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .kpi-val { font-family: 'Poppins', sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+    /* Panels & Cards */
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 18px rgba(21,104,214,0.06);
+      margin-bottom: 22px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .card-title { font-family: 'Poppins', sans-serif; font-size: 1.08rem; font-weight: 700; color: var(--navy); }
+
+    /* Website Pages Launcher Grid */
+    .pages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .page-tile {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-tile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(21,104,214,0.14);
+      border-color: var(--primary);
+    }
+    .page-tile-img { height: 135px; position: relative; overflow: hidden; }
+    .page-tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .page-tile:hover .page-tile-img img { transform: scale(1.06); }
+    .page-tile-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(10,22,40,0.85); color: #00c6ff;
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px;
+    }
+    .page-tile-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .page-tile-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    .page-tile-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; flex: 1; }
+    .page-tile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* CMS Image Editor Cards */
+    .cms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cms-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(21,104,214,0.05);
+    }
+    .cms-preview { height: 155px; position: relative; background: #e8f1fd; overflow: hidden; }
+    .cms-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cms-slot-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(10,22,40,0.85); color: #00c6ff;
+      font-size: 0.68rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px;
+    }
+    .cms-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .cms-title { font-size: 0.94rem; font-weight: 700; color: var(--navy); }
+    .cms-url-row { display: flex; gap: 6px; }
+    .cms-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .upload-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #1568D6, #0d4fa8);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .upload-label input[type="file"] { display: none; }
+
+    /* Tables & Forms */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f4f7fc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(21,104,214,0.08);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(21,104,214,0.02); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .st-blue { background: #e8f1fd; color: #1568D6; }
+    .st-green { background: rgba(34,197,94,0.14); color: #15803d; }
+    .st-amber { background: rgba(245,158,11,0.16); color: #b45309; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: #f9fbff;
+      color: var(--navy);
+    }
+    .input:focus, .select:focus { border-color: var(--primary); background: white; outline: none; }
+    .del-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(239,68,68,0.1);
+      color: var(--danger);
+      border: none;
+      font-size: 0.8rem;
+    }
+    .del-btn:hover { background: var(--danger); color: white; }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pages-grid, .cms-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; max-width: 100%; padding: 16px; }
+      .mobile-nav-btn { display: inline-flex; align-items: center; justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid, .pages-grid, .cms-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Password Lock Screen & Change Password Modal */
+    .auth-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: linear-gradient(135deg, #060f1e 0%, #0d2144 55%, #1568D6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-lock-overlay.hidden { display: none; }
+    .auth-card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 34px 30px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: authPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes authPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .auth-icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 10px 25px rgba(21, 104, 214, 0.35);
+    }
+    .auth-card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .auth-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .auth-err {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10, 22, 40, 0.65);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white; width: 100%; max-width: 440px;
+      border-radius: 18px; padding: 26px;
+      box-shadow: 0 25px 60px rgba(10, 22, 40, 0.35);
+    }
+    .text-cms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .text-cms-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .text-cms-item label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .text-cms-item textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+    @media (max-width: 820px) {
+      .text-cms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Password Lock Screen -->
+<div class="auth-lock-overlay" id="auth-lock-overlay" role="dialog" aria-modal="true" aria-label="Admin Login">
+  <div class="auth-card">
+    <div class="auth-icon"><i class="fas fa-user-shield"></i></div>
+    <h2>Subhan Admin Dashboard</h2>
+    <p>Tariq &amp; Brothers Transport Company<br/>Enter your admin password to continue (Default: <strong>123456</strong>)</p>
+    <form id="admin-login-form" autocomplete="off">
+      <input type="password" id="admin-pass-input" class="input" placeholder="Enter Password (123456)" required style="text-align:center;font-size:1.05rem;letter-spacing:0.15em;margin-bottom:12px;" />
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;">
+        <i class="fas fa-unlock-alt"></i> Unlock Dashboard
+      </button>
+      <div class="auth-err" id="admin-login-err"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="change-pass-modal" role="dialog" aria-modal="true" aria-label="Change Admin Password">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;color:var(--navy);"><i class="fas fa-key" style="color:var(--primary);"></i> Change Admin Password</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeChangePassModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="change-pass-form" style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Current Password</label>
+        <input type="password" id="cp-current" class="input" placeholder="Enter current password" required />
+      </div>
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">New Password</label>
+        <input type="password" id="cp-new" class="input" placeholder="Enter new password (min 4 chars)" required minlength="4" />
+      </div>
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Confirm New Password</label>
+        <input type="password" id="cp-confirm" class="input" placeholder="Re-enter new password" required minlength="4" />
+      </div>
+      <div class="auth-err" id="cp-err"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px;">
+        <button type="button" class="btn btn-outline" onclick="closeChangePassModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="fas fa-truck"></i></div>
+    <div>
+      <div class="sb-logo-title">Tariq &amp; <span>Brothers</span></div>
+      <div class="sb-logo-sub">Admin Control Panel</div>
+    </div>
+  </div>
+
+  <nav class="sb-menu">
+    <div class="sb-section-title">Website Overview</div>
+    <button class="sb-link active" data-tab="overview"><i class="fas fa-th-large"></i> All Website Pages</button>
+    <button class="sb-link" data-tab="quotes"><i class="fas fa-file-invoice-dollar"></i> Quote Requests <span class="sb-badge" id="badge-quotes">0</span></button>
+    <button class="sb-link" data-tab="shipments"><i class="fas fa-shipping-fast"></i> Dispatch Shipments <span class="sb-badge" id="badge-shipments">0</span></button>
+
+    <div class="sb-section-title">Pages &amp; Change Images / Text</div>
+    <button class="sb-link" data-tab="page-text"><i class="fas fa-font"></i> Website Typing / Text</button>
+    <button class="sb-link" data-tab="page-home"><i class="fas fa-home"></i> Home Page</button>
+    <button class="sb-link" data-tab="page-about"><i class="fas fa-building"></i> About Us Page</button>
+    <button class="sb-link" data-tab="page-services"><i class="fas fa-cogs"></i> Our Services Page</button>
+    <button class="sb-link" data-tab="page-fleet"><i class="fas fa-truck-moving"></i> Our Fleet Page</button>
+    <button class="sb-link" data-tab="page-gallery"><i class="fas fa-images"></i> Gallery Page</button>
+    <button class="sb-link" data-tab="page-contact"><i class="fas fa-envelope"></i> Contact Us &amp; Inbox <span class="sb-badge" id="badge-messages">0</span></button>
+  </nav>
+
+  <div class="sb-footer">
+    <a href="index.html" class="sb-back-btn"><i class="fas fa-arrow-left"></i> Back to Live Website</a>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-nav-btn" id="mobile-nav-btn" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+      <div>
+        <h1>Tariq &amp; Brothers Admin Dashboard</h1>
+        <div class="topbar-sub">Upload / Change Images on Any Page, Manage Fleet, Quotes &amp; Enquiries</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="mode-pill"><i class="fas fa-images"></i> Live CMS Ready</span>
+      <button class="btn btn-outline" onclick="openChangePassModal()"><i class="fas fa-key"></i> Change Password</button>
+      <button class="btn btn-outline" onclick="lockAdminDashboard()"><i class="fas fa-lock"></i> Lock</button>
+      <button class="btn btn-outline" onclick="resetAllImages()"><i class="fas fa-undo"></i> Reset Images</button>
+      <a href="index.html" class="btn btn-primary"><i class="fas fa-globe"></i> View Website</a>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid" aria-label="Key metrics">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#e8f1fd;color:#1568D6;"><i class="fas fa-layer-group"></i></div>
+      <div><div class="kpi-val">6 Pages</div><div class="kpi-label">Editable Website Pages</div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(0,198,255,0.15);color:#0284c7;"><i class="fas fa-file-invoice"></i></div>
+      <div><div class="kpi-val" id="kpi-quotes">0</div><div class="kpi-label">Quote Requests</div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(34,197,94,0.14);color:#16a34a;"><i class="fas fa-truck"></i></div>
+      <div><div class="kpi-val" id="kpi-fleet-units">180</div><div class="kpi-label">Total Fleet Units</div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(245,158,11,0.15);color:#d97706;"><i class="fas fa-envelope"></i></div>
+      <div><div class="kpi-val" id="kpi-messages">0</div><div class="kpi-label">Contact Enquiries</div></div>
+    </div>
+  </section>
+
+  <!-- TAB 1: OVERVIEW (ALL WEBSITE PAGES) -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-sitemap" style="color:var(--primary);"></i> All Website Pages — Open or Change Images</h2>
+        <span style="font-size:0.82rem;color:var(--muted);">Click "Change Images" on any page to upload from PC, pick a preset, or paste URL</span>
+      </div>
+      <div class="pages-grid">
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 01 · Home</span>
+            <img id="ov-img-home" src="" alt="Home Page Hero" />
+          </div>
+          <div class="page-tile-body">
+            <h3>Home Page</h3>
+            <p>Hero Slider (Truck, Plane, Ship), About visuals, Service cards, Fleet cards &amp; Gallery preview.</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-home')"><i class="fas fa-image"></i> Change Images</button>
+              <a href="index.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 02 · About</span>
+            <img id="ov-img-about" src="" alt="About Us" />
+          </div>
+          <div class="page-tile-body">
+            <h3>About Us</h3>
+            <p>Page banner, main truck showcase, container ship photo, company mission &amp; timeline.</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-about')"><i class="fas fa-image"></i> Change Images</button>
+              <a href="about.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 03 · Services</span>
+            <img id="ov-img-services" src="" alt="Our Services" />
+          </div>
+          <div class="page-tile-body">
+            <h3>Our Services</h3>
+            <p>Banner + all 10 service cards (Road, Air, Cargo, Afghan Transit, Bonded, Customs, Warehouse, Container).</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-services')"><i class="fas fa-image"></i> Change Images</button>
+              <a href="services.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 04 · Fleet</span>
+            <img id="ov-img-fleet" src="" alt="Our Fleet" />
+          </div>
+          <div class="page-tile-body">
+            <h3>Our Fleet</h3>
+            <p>Banner + all 6 vehicle categories (Heavy Duty, Container Trucks, Air, Flatbed, Port, Delivery) + unit counts.</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-fleet')"><i class="fas fa-image"></i> Change Images</button>
+              <a href="fleet.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 05 · Gallery</span>
+            <img id="ov-img-gallery" src="" alt="Gallery" />
+          </div>
+          <div class="page-tile-body">
+            <h3>Gallery</h3>
+            <p>Banner, change any of the 9 showcase photos, or add brand-new transport photos directly to the Gallery!</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-gallery')"><i class="fas fa-image"></i> Change / Add Photos</button>
+              <a href="gallery.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-tile">
+          <div class="page-tile-img">
+            <span class="page-tile-tag">Page 06 · Contact</span>
+            <img id="ov-img-contact" src="" alt="Contact Us" />
+          </div>
+          <div class="page-tile-body">
+            <h3>Contact Us</h3>
+            <p>Banner + 3 operations hub photos + Karachi KPT Maripur Road address + Customer Enquiries Inbox.</p>
+            <div class="page-tile-actions">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('page-contact')"><i class="fas fa-image"></i> Change Images</button>
+              <a href="contact.html" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Open</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: WEBSITE TYPING / TEXT -->
+  <section class="tab-panel" id="tab-page-text">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-font" style="color:var(--primary);"></i> Website Typing &amp; Text Editor</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="resetAllTexts()"><i class="fas fa-undo"></i> Reset Default Text</button>
+          <button class="btn btn-primary btn-sm" onclick="saveAllTexts()"><i class="fas fa-save"></i> Save All Text Changes</button>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:18px;">
+        Edit any heading, description, phone number, email or tagline below and click <strong>Save All Text Changes</strong>. Your live website will update immediately!
+      </p>
+      <div class="text-cms-grid" id="text-cms-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB: HOME PAGE -->
+  <section class="tab-panel" id="tab-page-home">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-home" style="color:var(--primary);"></i> Home Page Images (Hero &amp; About)</h2>
+        <a href="index.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open Home Page</a>
+      </div>
+      <div class="cms-grid" id="cms-grid-home"></div>
+    </div>
+  </section>
+
+  <!-- TAB: ABOUT US PAGE -->
+  <section class="tab-panel" id="tab-page-about">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-building" style="color:var(--primary);"></i> About Us Page Images</h2>
+        <a href="about.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open About Us Page</a>
+      </div>
+      <div class="cms-grid" id="cms-grid-about"></div>
+    </div>
+  </section>
+
+  <!-- TAB: SERVICES PAGE -->
+  <section class="tab-panel" id="tab-page-services">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-cogs" style="color:var(--primary);"></i> Our Services Page Images (Synced with Home &amp; Services Page)</h2>
+        <a href="services.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open Services Page</a>
+      </div>
+      <div class="cms-grid" id="cms-grid-services"></div>
+    </div>
+  </section>
+
+  <!-- TAB: FLEET PAGE -->
+  <section class="tab-panel" id="tab-page-fleet">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-truck-moving" style="color:var(--primary);"></i> Our Fleet Page Images &amp; Unit Counts</h2>
+        <a href="fleet.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open Fleet Page</a>
+      </div>
+      <div class="cms-grid" id="cms-grid-fleet"></div>
+    </div>
+  </section>
+
+  <!-- TAB: GALLERY PAGE -->
+  <section class="tab-panel" id="tab-page-gallery">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-plus-circle" style="color:var(--primary);"></i> Add New Photo to Gallery Page</h2>
+        <a href="gallery.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open Gallery Page</a>
+      </div>
+      <form id="add-gallery-form">
+        <div class="form-row">
+          <input type="text" id="gal-title" class="input" placeholder="Photo Title (e.g. Heavy Truck Convoy)" required />
+          <select id="gal-cat" class="select">
+            <option value="trucks|Heavy Trucks">Heavy Trucks</option>
+            <option value="ports|Containers &amp; Ports">Containers &amp; Ports</option>
+            <option value="air|Air Freight">Air Freight</option>
+            <option value="warehouse|Warehouses">Warehouses</option>
+          </select>
+          <input type="url" id="gal-url" class="input" placeholder="Paste Image URL (or upload below)" />
+          <label class="upload-label" style="justify-content:center;">
+            <i class="fas fa-upload"></i> Upload from PC
+            <input type="file" id="gal-file" accept="image/*" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Photo to Gallery</button>
+      </form>
+      <div id="extra-gallery-list" style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Edit Existing Gallery Photos</h2></div>
+      <div class="cms-grid" id="cms-grid-gallery"></div>
+    </div>
+  </section>
+
+  <!-- TAB: CONTACT US & INBOX -->
+  <section class="tab-panel" id="tab-page-contact">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-map-marker-alt" style="color:var(--primary);"></i> Contact Us Page Images &amp; Hub Cards</h2>
+        <a href="contact.html" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Open Contact Us Page</a>
+      </div>
+      <div class="cms-grid" id="cms-grid-contact"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Contact Form Enquiries Inbox</h2>
+        <span style="font-size:0.82rem;color:var(--muted);">Messages submitted from Contact Us forms</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ref</th><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th><th>Received</th><th>Action</th></tr></thead>
+          <tbody id="messages-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: SHIPMENTS -->
+  <section class="tab-panel" id="tab-shipments">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Add Dispatch Record</h2></div>
+      <form id="add-shipment-form">
+        <div class="form-row">
+          <input type="text" id="sh-id" class="input" placeholder="Dispatch ID (e.g. TBT-2026-101)" required />
+          <input type="text" id="sh-origin" class="input" placeholder="Origin (e.g. Karachi Port)" required />
+          <input type="text" id="sh-dest" class="input" placeholder="Destination (e.g. Kabul)" required />
+          <input type="text" id="sh-cargo" class="input" placeholder="Cargo (e.g. 40ft Container)" required />
+          <select id="sh-status" class="select">
+            <option value="Shipment Booked">Shipment Booked</option>
+            <option value="In Warehouse">In Warehouse</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Customs Clearance">Customs Clearance</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Save Dispatch Record</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Registered Dispatch Shipments</h2>
+        <input type="text" id="sh-search" class="input" placeholder="Search ID or city..." style="max-width:250px;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Origin</th><th>Destination</th><th>Cargo</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
+          <tbody id="shipments-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: QUOTES -->
+  <section class="tab-panel" id="tab-quotes">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Website Quote Requests</h2>
+        <span style="font-size:0.82rem;color:var(--muted);">Submitted via Request a Quote form</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ref</th><th>Client</th><th>Phone / Email</th><th>Route</th><th>Cargo &amp; Weight</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="quotes-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:#22c55e;"></i> <span id="toast-msg">Saved!</span></div>
+
+<script>
+  const escapeHtml = (str) => String(str || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const PRESETS = [
+    { label: 'Blue Heavy Cargo Truck', url: 'images/hero_truck_1795270472727.jpg' },
+    { label: 'Container Truck (Port)', url: 'images/fleet_container_truck.jpg' },
+    { label: 'Container Cargo Ship', url: 'images/hero_ship_1795270495440.jpg' },
+    { label: 'Cargo Airplane', url: 'images/hero_airplane_1795270485921.jpg' },
+    { label: 'Highway Semi-Truck (Road Freight)', url: 'images/fleet_heavy_truck.jpg' },
+    { label: 'Afghan Transit Highway Truck', url: 'images/service_afghan_transit.jpg' },
+    { label: 'Logistics Warehouse Hub', url: 'images/service_warehouse.jpg' },
+    { label: 'Port Crane & Container Terminal', url: 'images/fleet_port_crane.jpg' },
+    { label: 'Customs Clearance Operations', url: 'images/service_customs.jpg' },
+    { label: 'Cargo Handling & Loading', url: 'images/service_cargo_handling.jpg' }
+  ];
+
+  const CMS_SLOTS = {
+    home: [
+      { key: 'home_hero_1', title: 'Hero Slide 1 (Heavy Truck)', def: PRESETS[0].url },
+      { key: 'home_hero_2', title: 'Hero Slide 2 (Air Freight)', def: PRESETS[3].url },
+      { key: 'home_hero_3', title: 'Hero Slide 3 (Cargo Ship)', def: PRESETS[2].url },
+      { key: 'about_main', title: 'Home About Main Image', def: PRESETS[0].url },
+      { key: 'about_sub', title: 'Home About Secondary Image', def: PRESETS[2].url }
+    ],
+    about: [
+      { key: 'about_banner', title: 'About Us Banner Image', def: PRESETS[0].url },
+      { key: 'about_main', title: 'Main Truck Showcase', def: PRESETS[0].url },
+      { key: 'about_sub', title: 'Secondary Ship Showcase', def: PRESETS[2].url }
+    ],
+    services: [
+      { key: 'services_banner', title: 'Services Page Banner', def: PRESETS[1].url },
+      { key: 'service_1', title: '1. Road Freight', def: PRESETS[4].url },
+      { key: 'service_2', title: '2. Air Freight', def: PRESETS[3].url },
+      { key: 'service_3', title: '3. Cargo Transportation', def: PRESETS[9].url },
+      { key: 'service_4', title: '4. Afghan Transit Cargo', def: PRESETS[5].url },
+      { key: 'service_5', title: '5. Bonded Carrier Transport', def: PRESETS[0].url },
+      { key: 'service_6', title: '6. Customs Clearance', def: PRESETS[8].url },
+      { key: 'service_7', title: '7. Warehouse & Distribution', def: PRESETS[6].url },
+      { key: 'service_8', title: '8. Container Transportation', def: PRESETS[2].url }
+    ],
+    fleet: [
+      { key: 'fleet_banner', title: 'Fleet Page Banner', def: PRESETS[4].url },
+      { key: 'fleet_1', title: 'Heavy Duty Trucks (45 Units)', def: PRESETS[4].url },
+      { key: 'fleet_2', title: 'Container Trucks (35 Units)', def: PRESETS[1].url },
+      { key: 'fleet_3', title: 'Air Freight Partners', def: PRESETS[3].url },
+      { key: 'fleet_4', title: 'Flatbed Trailers (28 Units)', def: PRESETS[5].url },
+      { key: 'fleet_5', title: 'Port Operations Fleet', def: PRESETS[2].url },
+      { key: 'fleet_6', title: 'Delivery Trucks (42 Units)', def: PRESETS[0].url }
+    ],
+    gallery: [
+      { key: 'gallery_banner', title: 'Gallery Page Banner', def: PRESETS[2].url },
+      { key: 'gallery_1', title: 'Gallery 1 · Heavy Duty Trucks', def: PRESETS[0].url },
+      { key: 'gallery_2', title: 'Gallery 2 · Air Freight', def: PRESETS[3].url },
+      { key: 'gallery_3', title: 'Gallery 3 · Sea Freight', def: PRESETS[2].url },
+      { key: 'gallery_4', title: 'Gallery 4 · Container Terminal', def: PRESETS[1].url },
+      { key: 'gallery_5', title: 'Gallery 5 · Highway Freight', def: PRESETS[4].url },
+      { key: 'gallery_6', title: 'Gallery 6 · Warehouse Hub', def: PRESETS[6].url },
+      { key: 'gallery_7', title: 'Gallery 7 · Afghan Transit', def: PRESETS[5].url },
+      { key: 'gallery_8', title: 'Gallery 8 · Port Crane Operations', def: PRESETS[7].url },
+      { key: 'gallery_9', title: 'Gallery 9 · Cargo Handling', def: PRESETS[9].url }
+    ],
+    contact: [
+      { key: 'contact_banner', title: 'Contact Us Page Banner', def: PRESETS[0].url },
+      { key: 'contact_hub_1', title: 'Karachi Port & KPT Dispatch', def: PRESETS[1].url },
+      { key: 'contact_hub_2', title: 'Port Qasim Operations Desk', def: PRESETS[2].url },
+      { key: 'contact_hub_3', title: 'Border Corridor Coordination', def: PRESETS[5].url }
+    ]
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function getData(key, fallback = []) {
+    try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+    catch { return fallback; }
+  }
+
+  function getCmsMap() {
+    return getData('tb_cms_images', {});
+  }
+
+  function saveCmsImage(slotKey, url) {
+    const map = getCmsMap();
+    map[slotKey] = url;
+    try {
+      localStorage.setItem('tb_cms_images', JSON.stringify(map));
+      showToast('Image updated! Open or refresh website page to see it live.');
+      renderAllCmsGrids();
+    } catch (e) {
+      alert('Image file is too large for browser storage. Please choose a smaller image or paste an image URL.');
+    }
+  }
+
+  window.resetCmsSlot = (slotKey) => {
+    const map = getCmsMap();
+    delete map[slotKey];
+    localStorage.setItem('tb_cms_images', JSON.stringify(map));
+    showToast('Reset image to default.');
+    renderAllCmsGrids();
+  };
+
+  window.resetAllImages = () => {
+    if (!confirm('Reset all custom page images back to defaults?')) return;
+    localStorage.removeItem('tb_cms_images');
+    localStorage.removeItem('tb_gallery_extra');
+    showToast('All page images restored to default.');
+    renderAllCmsGrids();
+    renderExtraGallery();
+  };
+
+  function compressImageFile(file, callback) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1000;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        callback(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderCmsGrid(groupName, containerId) {
+    const map = getCmsMap();
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const slots = CMS_SLOTS[groupName];
+    container.innerHTML = slots.map(slot => {
+      const current = map[slot.key] || slot.def;
+      const isCustom = Boolean(map[slot.key]);
+      return `
+        <div class="cms-card">
+          <div class="cms-preview">
+            <span class="cms-slot-badge">${isCustom ? 'Custom Image' : 'Default'}</span>
+            <img src="${escapeHtml(current)}" alt="${escapeHtml(slot.title)}" />
+          </div>
+          <div class="cms-body">
+            <div class="cms-title">${escapeHtml(slot.title)}</div>
+            <div class="cms-url-row">
+              <input type="text" class="input" id="url-${slot.key}" placeholder="Paste new image URL..." value="${isCustom && !current.startsWith('data:') ? escapeHtml(current) : ''}" />
+              <button class="btn btn-primary btn-sm" onclick="applyUrl('${slot.key}')">Save</button>
+            </div>
+            <select class="select" onchange="if(this.value){saveCmsImage('${slot.key}', this.value);}">
+              <option value="">-- Pick Transport Image Preset --</option>
+              ${PRESETS.map(p => `<option value="${escapeHtml(p.url)}">${escapeHtml(p.label)}</option>`).join('')}
+            </select>
+            <div class="cms-actions">
+              <label class="upload-label">
+                <i class="fas fa-upload"></i> Upload from PC
+                <input type="file" accept="image/*" onchange="handleFileUpload('${slot.key}', this)" />
+              </label>
+              ${isCustom ? `<button class="btn btn-outline btn-sm" onclick="resetCmsSlot('${slot.key}')">Reset</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.applyUrl = (key) => {
+    const val = document.getElementById('url-' + key)?.value.trim();
+    if (!val) return alert('Please paste a valid image URL first.');
+    saveCmsImage(key, val);
+  };
+
+  window.handleFileUpload = (key, inputEl) => {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    compressImageFile(file, (dataUrl) => saveCmsImage(key, dataUrl));
+  };
+
+  function renderAllCmsGrids() {
+    const map = getCmsMap();
+    document.getElementById('ov-img-home').src = map['home_hero_1'] || PRESETS[0].url;
+    document.getElementById('ov-img-about').src = map['about_banner'] || PRESETS[0].url;
+    document.getElementById('ov-img-services').src = map['service_1'] || PRESETS[4].url;
+    document.getElementById('ov-img-fleet').src = map['fleet_2'] || PRESETS[1].url;
+    document.getElementById('ov-img-gallery').src = map['gallery_2'] || PRESETS[3].url;
+    document.getElementById('ov-img-contact').src = map['contact_hub_1'] || PRESETS[1].url;
+
+    renderCmsGrid('home', 'cms-grid-home');
+    renderCmsGrid('about', 'cms-grid-about');
+    renderCmsGrid('services', 'cms-grid-services');
+    renderCmsGrid('fleet', 'cms-grid-fleet');
+    renderCmsGrid('gallery', 'cms-grid-gallery');
+    renderCmsGrid('contact', 'cms-grid-contact');
+  }
+
+  // Extra Gallery Photos
+  let pendingGalDataUrl = '';
+  document.getElementById('gal-file').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    compressImageFile(f, (dataUrl) => {
+      pendingGalDataUrl = dataUrl;
+      showToast('Photo ready! Click "Add Photo to Gallery" to publish.');
+    });
+  });
+
+  document.getElementById('add-gallery-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('gal-title').value.trim();
+    const [cat, catLabel] = document.getElementById('gal-cat').value.split('|');
+    const url = pendingGalDataUrl || document.getElementById('gal-url').value.trim();
+    if (!url) return alert('Please paste an Image URL or upload a photo from your PC.');
+    const list = getData('tb_gallery_extra', []);
+    list.unshift({ title, cat, catLabel, url });
+    try {
+      localStorage.setItem('tb_gallery_extra', JSON.stringify(list));
+      pendingGalDataUrl = '';
+      e.target.reset();
+      showToast('New photo added to Gallery page!');
+      renderExtraGallery();
+    } catch {
+      alert('Storage full — please use an image URL or smaller image.');
+    }
+  });
+
+  function renderExtraGallery() {
+    const list = getData('tb_gallery_extra', []);
+    const wrap = document.getElementById('extra-gallery-list');
+    wrap.innerHTML = list.map((it, i) => `
+      <div style="display:flex;align-items:center;gap:10px;background:#f4f7fc;padding:8px 12px;border-radius:12px;border:1px solid var(--border);">
+        <img src="${escapeHtml(it.url)}" alt="${escapeHtml(it.title)}" style="width:46px;height:36px;object-fit:cover;border-radius:6px;" />
+        <div style="font-size:0.78rem;"><strong>${escapeHtml(it.title)}</strong><br/><span style="color:var(--muted);">${escapeHtml(it.catLabel)}</span></div>
+        <button class="del-btn" onclick="deleteItem('tb_gallery_extra', ${i});renderExtraGallery();"><i class="fas fa-trash"></i></button>
+      </div>
+    `).join('');
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.sb-link').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  document.querySelectorAll('.sb-link').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById('mobile-nav-btn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  if (!localStorage.getItem('tb_shipments')) {
+    localStorage.setItem('tb_shipments', JSON.stringify([
+      { trackingId: 'TBT-2026-001', origin: 'Karachi Port', destination: 'Kabul', cargo: '40ft ISO Container', status: 'In Transit', updatedAt: 'Sample Record' },
+      { trackingId: 'TBT-2026-002', origin: 'Port Qasim', destination: 'Khost', cargo: 'Industrial Machinery', status: 'Customs Clearance', updatedAt: 'Sample Record' }
+    ]));
+  }
+
+  function renderAll() {
+    const shipments = getData('tb_shipments', []);
+    const quotes = getData('tb_quotes', []);
+    const messages = getData('tb_messages', []);
+
+    document.getElementById('kpi-quotes').textContent = quotes.length;
+    document.getElementById('kpi-messages').textContent = messages.length;
+    document.getElementById('badge-shipments').textContent = shipments.length;
+    document.getElementById('badge-quotes').textContent = quotes.length;
+    document.getElementById('badge-messages').textContent = messages.length;
+
+    const q = (document.getElementById('sh-search').value || '').toLowerCase();
+    const shBody = document.getElementById('shipments-table-body');
+    const filtered = shipments.filter(s =>
+      (s.trackingId + ' ' + s.origin + ' ' + s.destination + ' ' + s.cargo).toLowerCase().includes(q)
+    );
+    shBody.innerHTML = filtered.map((s) => `
+      <tr>
+        <td><strong>${escapeHtml(s.trackingId)}</strong></td>
+        <td>${escapeHtml(s.origin)}</td>
+        <td>${escapeHtml(s.destination)}</td>
+        <td>${escapeHtml(s.cargo)}</td>
+        <td>
+          <select class="select" style="padding:6px 10px;width:auto;" onchange="updateShipmentStatus('${escapeHtml(s.trackingId)}', this.value)">
+            ${['Shipment Booked','In Warehouse','In Transit','Customs Clearance','Delivered'].map(opt =>
+              `<option value="${opt}" ${s.status === opt ? 'selected' : ''}>${opt}</option>`
+            ).join('')}
+          </select>
+        </td>
+        <td style="font-size:0.78rem;color:var(--muted);">${escapeHtml(s.updatedAt)}</td>
+        <td><button class="del-btn" onclick="deleteItem('tb_shipments', ${shipments.indexOf(s)})" aria-label="Delete"><i class="fas fa-trash"></i></button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No matching shipments found.</td></tr>';
+
+    const qtBody = document.getElementById('quotes-table-body');
+    qtBody.innerHTML = quotes.map((qt, idx) => `
+      <tr>
+        <td><strong>${escapeHtml(qt.id)}</strong></td>
+        <td>${escapeHtml(qt.name)}</td>
+        <td>${escapeHtml(qt.phone)}<br/><small style="color:var(--muted);">${escapeHtml(qt.email)}</small></td>
+        <td>${escapeHtml(qt.pickup)} &rarr; ${escapeHtml(qt.delivery)}</td>
+        <td>${escapeHtml(qt.cargoType)} (${escapeHtml(qt.weight)}t)</td>
+        <td>
+          <select class="select" style="padding:6px 10px;width:auto;" onchange="updateQuoteStatus(${idx}, this.value)">
+            ${['Pending','Quoted','Approved'].map(opt => `<option value="${opt}" ${qt.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+          </select>
+        </td>
+        <td><button class="del-btn" onclick="deleteItem('tb_quotes', ${idx})" aria-label="Delete"><i class="fas fa-trash"></i></button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No quote requests submitted yet.</td></tr>';
+
+    const msgBody = document.getElementById('messages-table-body');
+    msgBody.innerHTML = messages.map((m, idx) => `
+      <tr>
+        <td><strong>${escapeHtml(m.id)}</strong></td>
+        <td>${escapeHtml(m.name)}</td>
+        <td>${escapeHtml(m.email)}<br/><small style="color:var(--muted);">${escapeHtml(m.phone)}</small></td>
+        <td>${escapeHtml(m.subject)}</td>
+        <td style="max-width:260px;">${escapeHtml(m.message)}</td>
+        <td style="font-size:0.78rem;color:var(--muted);">${escapeHtml(m.createdAt)}</td>
+        <td><button class="del-btn" onclick="deleteItem('tb_messages', ${idx})" aria-label="Delete"><i class="fas fa-trash"></i></button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No contact enquiries submitted yet.</td></tr>';
+  }
+
+  document.getElementById('add-shipment-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const list = getData('tb_shipments', []);
+    list.unshift({
+      trackingId: document.getElementById('sh-id').value.trim(),
+      origin: document.getElementById('sh-origin').value.trim(),
+      destination: document.getElementById('sh-dest').value.trim(),
+      cargo: document.getElementById('sh-cargo').value.trim(),
+      status: document.getElementById('sh-status').value,
+      updatedAt: new Date().toLocaleDateString()
+    });
+    localStorage.setItem('tb_shipments', JSON.stringify(list));
+    e.target.reset();
+    renderAll();
+    showToast('Dispatch record added!');
+  });
+
+  window.updateShipmentStatus = (id, status) => {
+    const list = getData('tb_shipments', []);
+    const item = list.find(s => s.trackingId === id);
+    if (item) {
+      item.status = status;
+      item.updatedAt = new Date().toLocaleDateString();
+      localStorage.setItem('tb_shipments', JSON.stringify(list));
+      renderAll();
+      showToast('Status updated!');
+    }
+  };
+
+  window.updateQuoteStatus = (idx, status) => {
+    const list = getData('tb_quotes', []);
+    if (list[idx]) {
+      list[idx].status = status;
+      localStorage.setItem('tb_quotes', JSON.stringify(list));
+      renderAll();
+      showToast('Quote status updated!');
+    }
+  };
+
+  window.deleteItem = (key, idx) => {
+    const list = getData(key, []);
+    list.splice(idx, 1);
+    localStorage.setItem(key, JSON.stringify(list));
+    renderAll();
+  };
+
+  document.getElementById('sh-search').addEventListener('input', renderAll);
+  renderAllCmsGrids();
+  renderExtraGallery();
+  renderAll();
+
+  // ---- Password Lock Screen & Change Password ----
+  function getAdminPass() {
+    return localStorage.getItem('tb_admin_password') || '123456';
+  }
+  const lockOverlay = document.getElementById('auth-lock-overlay');
+  if (sessionStorage.getItem('tb_admin_unlocked') === '1') {
+    lockOverlay.classList.add('hidden');
+  }
+  document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = document.getElementById('admin-pass-input').value;
+    const errEl = document.getElementById('admin-login-err');
+    if (entered === getAdminPass()) {
+      sessionStorage.setItem('tb_admin_unlocked', '1');
+      lockOverlay.classList.add('hidden');
+      errEl.textContent = '';
+      document.getElementById('admin-pass-input').value = '';
+    } else {
+      errEl.textContent = 'Incorrect password! Default is 123456.';
+    }
+  });
+  window.lockAdminDashboard = () => {
+    sessionStorage.removeItem('tb_admin_unlocked');
+    lockOverlay.classList.remove('hidden');
+    document.getElementById('admin-pass-input').focus();
+  };
+  window.openChangePassModal = () => {
+    document.getElementById('cp-err').textContent = '';
+    document.getElementById('change-pass-form').reset();
+    document.getElementById('change-pass-modal').classList.add('open');
+  };
+  window.closeChangePassModal = () => {
+    document.getElementById('change-pass-modal').classList.remove('open');
+  };
+  document.getElementById('change-pass-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cur = document.getElementById('cp-current').value;
+    const np = document.getElementById('cp-new').value;
+    const cp = document.getElementById('cp-confirm').value;
+    const err = document.getElementById('cp-err');
+    if (cur !== getAdminPass()) {
+      err.textContent = 'Current password is incorrect.';
+      return;
+    }
+    if (np.length < 4) {
+      err.textContent = 'New password must be at least 4 characters.';
+      return;
+    }
+    if (np !== cp) {
+      err.textContent = 'New passwords do not match.';
+      return;
+    }
+    localStorage.setItem('tb_admin_password', np);
+    closeChangePassModal();
+    showToast('Admin password changed successfully!');
+  });
+
+  // ---- Website Typing / Text CMS ----
+  const TEXT_SLOTS = [
+    { key: 'hero_badge', label: 'Hero Top Badge', def: "Pakistan's Trusted Transport Partner Since 2005" },
+    { key: 'hero_title_1', label: 'Hero Title Line 1', def: 'Your Trusted Partner' },
+    { key: 'hero_title_highlight', label: 'Hero Title Highlight (Blue)', def: 'Transport, Cargo' },
+    { key: 'hero_title_3', label: 'Hero Title Line 3', def: '& Logistics' },
+    { key: 'hero_desc', label: 'Hero Description', type: 'textarea', def: 'Delivering reliable transportation solutions across Pakistan, Afghanistan and beyond. Road freight, air cargo, container shipping — handled with precision and care.' },
+    { key: 'about_heading', label: 'About Section Heading', def: 'Moving Goods Safely Across Borders' },
+    { key: 'about_desc', label: 'About Section Description', type: 'textarea', def: 'Tariq & Brothers Transport Company is one of Pakistan’s most reliable and experienced logistics providers, connecting Karachi ports with Lahore, Islamabad, Quetta, Peshawar, and all major Afghan transit corridors.' },
+    { key: 'contact_phone', label: 'Contact Phone Number', def: '+92 301 8462935' },
+    { key: 'contact_email', label: 'Contact Email Address', def: 'tariqbrotherstransportcompany@gmail.com' },
+    { key: 'footer_tagline', label: 'Footer Company Tagline', type: 'textarea', def: "Karachi's premier transport and logistics company providing reliable freight solutions across Pakistan and Afghanistan since 2005. Road freight, air cargo, Afghan transit — delivered with professionalism and care." }
+  ];
+
+  function renderTextCms() {
+    const saved = getData('tb_cms_texts', {});
+    const grid = document.getElementById('text-cms-grid');
+    if (!grid) return;
+    grid.innerHTML = TEXT_SLOTS.map(s => {
+      const val = saved[s.key] !== undefined ? saved[s.key] : s.def;
+      const field = s.type === 'textarea'
+        ? `<textarea class="input" data-text-key="${s.key}">${escapeHtml(val)}</textarea>`
+        : `<input type="text" class="input" data-text-key="${s.key}" value="${escapeHtml(val)}" />`;
+      return `<div class="text-cms-item"><label>${escapeHtml(s.label)}</label>${field}</div>`;
+    }).join('');
+  }
+  window.saveAllTexts = () => {
+    const map = {};
+    document.querySelectorAll('[data-text-key]').forEach(el => {
+      map[el.getAttribute('data-text-key')] = el.value.trim();
+    });
+    localStorage.setItem('tb_cms_texts', JSON.stringify(map));
+    showToast('Website typing & text updated!');
+  };
+  window.resetAllTexts = () => {
+    if (confirm('Reset all website text back to defaults?')) {
+      localStorage.removeItem('tb_cms_texts');
+      renderTextCms();
+      showToast('All website text reset to defaults!');
+    }
+  };
+  renderTextCms();
+</script>
+</body>
+</html>

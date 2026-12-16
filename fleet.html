@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Fleet | Tariq & Brothers Transport Company</title>
+  <meta name="description" content="Explore our 150+ vehicle fleet including heavy duty trucks, container trucks, flatbed trailers and delivery vehicles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" /><link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .fleet-detail-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:60px; }
+    .fleet-detail-card { background:white;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:var(--transition); }
+    .fleet-detail-card:hover { transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--primary); }
+    .fleet-detail-img { height:220px;overflow:hidden;position:relative; }
+    .fleet-detail-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease; }
+    .fleet-detail-card:hover .fleet-detail-img img { transform:scale(1.08); }
+    .fleet-detail-info { padding:24px; }
+    .fleet-detail-info h3 { font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:8px; }
+    .fleet-spec { display:flex;gap:8px;flex-wrap:wrap;margin:12px 0; }
+    .fleet-spec-item { background:var(--light-blue);color:var(--primary);font-size:0.72rem;font-weight:600;padding:4px 10px;border-radius:var(--radius-full);border:1px solid var(--border); }
+    .fleet-count-badge { display:inline-block;background:var(--primary);color:white;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:var(--radius-full);margin-bottom:12px; }
+    @media(max-width:768px){.fleet-detail-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:540px){.fleet-detail-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo"><span>T&B</span> Transport</div><div class="loader-truck">🚛</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<div class="mobile-menu-overlay"></div>
+<nav class="mobile-menu">
+  <div class="mobile-menu-header"><a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name">T&B <span>Transport</span></div><div class="logo-tagline">Cargo & Logistics</div></div></a><button class="mobile-menu-close"><i class="fas fa-times"></i></button></div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a><a href="about.html"><i class="fas fa-building"></i> About Us</a><a href="services.html"><i class="fas fa-cogs"></i> Our Services</a><a href="fleet.html" class="active"><i class="fas fa-truck-moving"></i> Our Fleet</a><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+  </div>
+  <a href="index.html#quote" class="btn btn-primary mobile-quote-btn"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+</nav>
+
+<div class="top-bar"><div class="top-bar-inner"><div class="top-bar-contacts"><span style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.35);padding:3px 10px;border-radius:9999px;font-size:0.74rem;color:#86efac;"><span class="live-dot"></span> 24/7 Dispatch Active</span><a href="mailto:tariqbrotherstransportcompany@gmail.com"><i class="fas fa-envelope"></i> tariqbrotherstransportcompany@gmail.com</a><a href="tel:+923018462935"><i class="fas fa-phone-alt"></i> +92 301 8462935</a></div><div class="top-bar-socials"><a href="https://wa.me/923018462935" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></div></div></div>
+
+<header class="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name">Tariq &amp; <span>Brothers</span></div><div class="logo-tagline">Transport Company · Est. 2005</div></div></a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="fleet.html" class="active">Our Fleet</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></nav>
+    <div class="nav-actions"><a href="https://wa.me/923018462935" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:rgba(37,211,102,0.12);color:#15803d;border:1px solid rgba(37,211,102,0.35);border-radius:9999px;font-size:0.78rem;font-weight:700;white-space:nowrap;"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="index.html#quote" class="btn btn-primary" style="font-size:0.8rem;padding:10px 18px;"><i class="fas fa-file-invoice"></i> Get Quote</a><button class="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+
+<section class="page-banner">
+  <img class="page-banner-bg" data-cms-img="fleet_banner" src="images/fleet_heavy_truck.jpg" alt="Tariq and Brothers Transport Truck Fleet" />
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Fleet</span></div>
+    <h1>Our Transport <span>Fleet</span></h1>
+    <p>150+ modern vehicles ready to handle any cargo requirement — from small parcels to heavy industrial loads across Pakistan and Afghanistan.</p>
+  </div>
+</section>
+
+<!-- Fleet Stats -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal"><div class="stat-icon"><i class="fas fa-truck"></i></div><div class="stat-number"><span data-count="150" data-suffix="+">0+</span></div><div class="stat-label">Total Fleet Vehicles</div></div>
+      <div class="stat-card reveal" data-delay="100"><div class="stat-icon"><i class="fas fa-road"></i></div><div class="stat-number"><span data-count="45">0</span></div><div class="stat-label">Heavy Duty Trucks</div></div>
+      <div class="stat-card reveal" data-delay="200"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-number"><span data-count="35">0</span></div><div class="stat-label">Container Trucks</div></div>
+      <div class="stat-card reveal" data-delay="300"><div class="stat-icon"><i class="fas fa-tools"></i></div><div class="stat-number"><span data-count="100" data-suffix="%">0%</span></div><div class="stat-label">GPS Tracked</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Fleet Grid -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal"><div class="section-label"><i class="fas fa-th"></i> All Vehicles</div><h2 class="section-title">Our <span>Vehicle Categories</span></h2><div class="divider center"></div><p class="section-desc">Every vehicle in our fleet is regularly maintained, fully insured, GPS-tracked, and operated by trained professional drivers.</p></div>
+
+    <div class="fleet-detail-grid">
+      <div class="fleet-detail-card reveal" data-delay="0">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_1" src="images/fleet_heavy_truck.jpg" alt="Heavy Duty Semi-Trucks" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">45 Units</div>
+          <h3>Heavy Duty Semi-Trucks</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">Our primary workhorse for long-haul freight across Pakistan and Afghanistan routes.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">40 Ton Capacity</span><span class="fleet-spec-item">Long Haul</span><span class="fleet-spec-item">GPS Tracked</span></div>
+        </div>
+      </div>
+      <div class="fleet-detail-card reveal" data-delay="100">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_2" src="images/fleet_container_truck.jpg" alt="Container Trucks 20ft and 40ft" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">35 Units</div>
+          <h3>Container Trucks (20ft &amp; 40ft)</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">Specialized for ISO container haulage from Port Qasim and Karachi Port.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">20ft ISO</span><span class="fleet-spec-item">40ft ISO</span><span class="fleet-spec-item">Port Ops</span></div>
+        </div>
+      </div>
+      <div class="fleet-detail-card reveal" data-delay="200">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_4" src="images/service_afghan_transit.jpg" alt="Flatbed Trailers" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">28 Units</div>
+          <h3>Flatbed Trailers</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">For transporting heavy machinery, construction equipment and oversized cargo.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">Oversized Load</span><span class="fleet-spec-item">Machinery</span><span class="fleet-spec-item">Construction</span></div>
+        </div>
+      </div>
+      <div class="fleet-detail-card reveal" data-delay="0">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_6" src="images/hero_truck_1795270472727.jpg" alt="Medium Cargo Trucks" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">22 Units</div>
+          <h3>Medium Cargo Trucks</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">Versatile trucks for city distribution and medium-distance freight delivery.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">10 Ton</span><span class="fleet-spec-item">City Distribution</span><span class="fleet-spec-item">LTL</span></div>
+        </div>
+      </div>
+      <div class="fleet-detail-card reveal" data-delay="100">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_3" src="images/service_warehouse.jpg" alt="Refrigerated and Warehouse Distribution Fleet" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">8 Units</div>
+          <h3>Refrigerated Trucks (Reefer)</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">Temperature-controlled vehicles for perishables, pharmaceuticals and cold chain cargo.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">-25°C to +25°C</span><span class="fleet-spec-item">Cold Chain</span><span class="fleet-spec-item">Pharma</span></div>
+        </div>
+      </div>
+      <div class="fleet-detail-card reveal" data-delay="200">
+        <div class="fleet-detail-img"><img data-cms-img="fleet_5" src="images/hero_ship_1795270495440.jpg" alt="Port and Afghan Route Operations" loading="lazy" /></div>
+        <div class="fleet-detail-info">
+          <div class="fleet-count-badge">12 Units</div>
+          <h3>Afghan Route Vehicles</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;">Heavy-duty trucks specially configured for the challenging Pakistan-Afghanistan routes.</p>
+          <div class="fleet-spec"><span class="fleet-spec-item">Off-Road Capable</span><span class="fleet-spec-item">Border Routes</span><span class="fleet-spec-item">Reinforced</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fleet Features -->
+    <div style="background:var(--off-white);border-radius:var(--radius-xl);padding:48px;border:1px solid var(--border);" class="reveal">
+      <div class="section-header center" style="margin-bottom:36px;">
+        <h3 style="font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--navy);">All Fleet Vehicles Include</h3>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+        <div style="text-align:center;">
+          <div style="width:60px;height:60px;background:var(--primary);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin:0 auto 12px;"><i class="fas fa-satellite-dish"></i></div>
+          <h4 style="font-weight:700;color:var(--navy);font-size:0.95rem;margin-bottom:4px;">GPS Tracking</h4>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Real-time location monitoring 24/7</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px;height:60px;background:var(--primary);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin:0 auto 12px;"><i class="fas fa-shield-alt"></i></div>
+          <h4 style="font-weight:700;color:var(--navy);font-size:0.95rem;margin-bottom:4px;">Fully Insured</h4>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Comprehensive cargo insurance coverage</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px;height:60px;background:var(--primary);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin:0 auto 12px;"><i class="fas fa-tools"></i></div>
+          <h4 style="font-weight:700;color:var(--navy);font-size:0.95rem;margin-bottom:4px;">Maintained</h4>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Regular preventive maintenance schedules</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px;height:60px;background:var(--primary);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:white;margin:0 auto 12px;"><i class="fas fa-id-card"></i></div>
+          <h4 style="font-weight:700;color:var(--navy);font-size:0.95rem;margin-bottom:4px;">Licensed Drivers</h4>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Professional, trained and vetted operators</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:80px 0;text-align:center;">
+  <div class="container"><h2 style="font-family:var(--font-heading);font-size:2.5rem;font-weight:800;color:white;margin-bottom:16px;">Need Our Fleet for Your Cargo?</h2><p style="color:rgba(255,255,255,0.8);font-size:1.05rem;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;">Get a fleet booking quote today. We accommodate all cargo sizes.</p><div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;"><a href="index.html#quote" class="btn btn-white btn-lg"><i class="fas fa-file-invoice"></i> Request a Quote</a><a href="contact.html" class="btn btn-lg" style="border:2px solid rgba(255,255,255,0.4);color:white;background:transparent;border-radius:9999px;"><i class="fas fa-phone"></i> Contact Us</a></div></div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name" style="color:white;">Tariq &amp; <span>Brothers</span></div><div class="logo-tagline">Transport Company · Est. 2005</div></div></a><p>Karachi's premier transport and logistics company providing reliable freight solutions across Pakistan and Afghanistan since 2005.</p><div class="footer-socials"><a href="https://wa.me/923018462935" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" class="footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div><div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="fleet.html">Our Fleet</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div></div><div class="footer-col"><h4>Our Services</h4><div class="footer-links"><a href="services.html#road-freight">Road Freight</a><a href="services.html#air-freight">Air Freight</a><a href="services.html#afghan-transit">Afghan Transit</a><a href="services.html#bonded">Bonded Carrier</a><a href="services.html#customs">Customs Clearance</a></div></div><div class="footer-col"><h4>Contact Info</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+923018462935">+92 301 8462935</a></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:tariqbrotherstransportcompany@gmail.com">tariqbrotherstransportcompany@gmail.com</a></div><div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>KPT Building, Maripur Road, Karachi</span></div></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2024 <a href="index.html">Tariq &amp; Brothers Transport Company</a>. All rights reserved.</p></div></div></footer>
+
+<a href="https://wa.me/923018462935" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:28px;right:28px;z-index:9999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 6px 24px rgba(37,211,102,0.5);animation:float 3s ease-in-out infinite;"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js" defer></script>
+</body>
+</html>

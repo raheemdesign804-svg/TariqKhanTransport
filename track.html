@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Shipment | Tariq &amp; Brothers Transport Company</title>
+  <meta name="description" content="Track your cargo and container shipment with Tariq & Brothers Transport Company across Pakistan and Afghanistan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .track-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .track-visual-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .track-visual-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    .track-visual-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .track-visual-card-body { padding: 20px; }
+    .track-visual-card-body h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .track-visual-card-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    @media (max-width: 768px) { .track-visual-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><span>T&amp;B</span> Transport</div><div class="loader-truck">🚛</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<div class="mobile-menu-overlay"></div>
+<nav class="mobile-menu" aria-label="Mobile navigation">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name">T&amp;B <span>Transport</span></div><div class="logo-tagline">Cargo &amp; Logistics</div></div></a>
+    <button class="mobile-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-building"></i> About Us</a>
+    <a href="services.html"><i class="fas fa-cogs"></i> Our Services</a>
+    <a href="fleet.html"><i class="fas fa-truck-moving"></i> Our Fleet</a>
+    <a href="coverage.html"><i class="fas fa-map-marker-alt"></i> Service Coverage</a>
+    <a href="gallery.html"><i class="fas fa-images"></i> Gallery</a>
+    <a href="track.html" class="active"><i class="fas fa-search-location"></i> Track Shipment</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+  </div>
+  <a href="index.html#quote" class="btn btn-primary mobile-quote-btn"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+</nav>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-contacts">
+      <a href="mailto:tariqbrotherstransportcompany@gmail.com"><i class="fas fa-envelope"></i> tariqbrotherstransportcompany@gmail.com</a>
+      <a href="tel:+923018462935"><i class="fas fa-phone-alt"></i> +92 301 8462935</a>
+      <span><i class="fas fa-map-marker-alt" style="color:var(--primary-light);"></i> Karachi, Pakistan</span>
+    </div>
+    <div class="top-bar-socials">
+      <a href="https://wa.me/923018462935" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-truck"></i></div>
+      <div class="logo-text">
+        <div class="logo-name">Tariq &amp; <span>Brothers</span></div>
+        <div class="logo-tagline">Transport Company · Est. 2005</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="fleet.html">Our Fleet</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="track.html" class="active">Track</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html#quote" class="btn btn-primary" style="font-size:0.8rem;padding:10px 16px;"><i class="fas fa-file-invoice"></i> Get Quote</a>
+      <button class="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner">
+  <img class="page-banner-bg" src="images/fleet_container_truck.jpg" alt="Container Shipment Dispatch and Tracking" />
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Track Shipment</span></div>
+    <h1>Track Your <span>Shipment</span></h1>
+    <p>Check your shipment status or connect directly with our 24/7 Karachi dispatch control room for live updates.</p>
+  </div>
+</section>
+
+<section class="section track-section">
+  <div class="container">
+    <div class="track-wrapper">
+      <div class="reveal-left">
+        <h2 class="section-title">Real-Time <span>Shipment Tracking</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">Enter your tracking reference number to look up dispatch records or contact our operations desk directly for instant verification.</p>
+
+        <div class="track-steps" style="margin-top:32px;">
+          <div class="track-step-item">
+            <div class="track-step-icon active"><i class="fas fa-box"></i></div>
+            <div class="track-step-content"><h4>Shipment Booked</h4><p>Order confirmed and cargo documentation issued</p></div>
+          </div>
+          <div class="track-step-item">
+            <div class="track-step-icon active"><i class="fas fa-warehouse"></i></div>
+            <div class="track-step-content"><h4>In Warehouse / Port Yard</h4><p>Cargo cleared and staged at dispatch terminal</p></div>
+          </div>
+          <div class="track-step-item">
+            <div class="track-step-icon"><i class="fas fa-truck"></i></div>
+            <div class="track-step-content"><h4>In Transit</h4><p>GPS-monitored transport across Pakistan or border corridor</p></div>
+          </div>
+          <div class="track-step-item">
+            <div class="track-step-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="track-step-content"><h4>Delivered</h4><p>Signed proof of delivery completed at destination</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-form-wrapper reveal-right">
+        <h3 style="font-family:var(--font-heading);font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:8px;">
+          <i class="fas fa-search-location" style="color:var(--primary);"></i> Enter Tracking Reference
+        </h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:24px;">
+          Look up an Admin-dispatched shipment ID or verify directly with our dispatch team.
+        </p>
+        <div class="track-input-group">
+          <input type="text" id="tracking-number" class="track-input" placeholder="Enter Tracking Number (e.g. TBT-2024-001)" aria-label="Tracking number" />
+          <button id="track-btn" class="btn btn-primary"><i class="fas fa-search"></i> Track</button>
+        </div>
+        <div id="track-result" class="track-result" role="alert"></div>
+
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:16px;font-weight:600;">
+            <i class="fas fa-headset" style="color:var(--primary);"></i> Need immediate GPS location or border status?
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="https://wa.me/923018462935?text=Hello%20Tariq%20Brothers%2C%20I%20want%20to%20track%20my%20shipment" class="whatsapp-btn" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> WhatsApp Dispatch
+            </a>
+            <a href="tel:+923018462935" class="btn btn-outline"><i class="fas fa-phone"></i> Call +92 301 8462935</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-visual-grid">
+      <div class="track-visual-card reveal" data-delay="0">
+        <img src="images/hero_truck_1795270472727.jpg" alt="GPS Tracked Highway Fleet" loading="lazy" />
+        <div class="track-visual-card-body">
+          <h4>GPS-Tracked Highway Fleet</h4>
+          <p>Every heavy truck and container carrier is continuously monitored along Karachi, Chaman, and Torkham highways.</p>
+        </div>
+      </div>
+      <div class="track-visual-card reveal" data-delay="100">
+        <img src="images/hero_ship_1795270495440.jpg" alt="Port Qasim and Karachi Port Monitoring" loading="lazy" />
+        <div class="track-visual-card-body">
+          <h4>Port &amp; Container Gate-Out</h4>
+          <p>Direct container clearance tracking from Karachi Port &amp; Port Qasim terminals until dispatch.</p>
+        </div>
+      </div>
+      <div class="track-visual-card reveal" data-delay="200">
+        <img src="images/service_cargo_handling.jpg" alt="Warehouse Dispatch Verification" loading="lazy" />
+        <div class="track-visual-card-body">
+          <h4>Warehouse &amp; Border Updates</h4>
+          <p>Dedicated coordinators provide real-time border crossing clearance updates for Afghan Transit cargo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name" style="color:white;">Tariq &amp; <span>Brothers</span></div><div class="logo-tagline">Transport Company · Est. 2005</div></div></a>
+        <p>Karachi's premier transport and logistics company providing reliable freight solutions across Pakistan and Afghanistan since 2005.</p>
+        <div class="footer-socials"><a href="https://wa.me/923018462935" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="fleet.html">Our Fleet</a><a href="coverage.html">Coverage</a><a href="gallery.html">Gallery</a><a href="track.html">Track Shipment</a><a href="contact.html">Contact Us</a></div></div>
+      <div class="footer-col"><h4>Our Services</h4><div class="footer-links"><a href="services.html#road-freight">Road Freight</a><a href="services.html#air-freight">Air Freight</a><a href="services.html#afghan-transit">Afghan Transit</a><a href="services.html#bonded">Bonded Carrier</a><a href="services.html#customs">Customs Clearance</a></div></div>
+      <div class="footer-col"><h4>Contact Info</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+923018462935">+92 301 8462935</a></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:tariqbrotherstransportcompany@gmail.com">tariqbrotherstransportcompany@gmail.com</a></div><div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>KPT Building, Maripur Road, Karachi</span></div></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">&copy; 2024 <a href="index.html">Tariq &amp; Brothers Transport Company</a>. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923018462935" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:28px;right:28px;z-index:9999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 6px 24px rgba(37,211,102,0.5);animation:float 3s ease-in-out infinite;"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js" defer></script>
+</body>
+</html>

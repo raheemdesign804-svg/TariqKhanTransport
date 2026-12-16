@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Tariq &amp; Brothers Transport Company</title>
+  <meta name="description" content="Operations gallery of Tariq & Brothers Transport Company — heavy cargo trucks, container ships, air freight, warehouses and port terminals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition-fast);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px var(--primary-glow);
+    }
+    .gallery-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .gallery-page-grid .gallery-item {
+      height: 270px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-cat-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      background: rgba(10, 22, 40, 0.82);
+      backdrop-filter: blur(6px);
+      color: #00c6ff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(0,198,255,0.3);
+    }
+    @media (max-width: 900px) { .gallery-page-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .gallery-page-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><span>T&amp;B</span> Transport</div><div class="loader-truck">🚛</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<div class="mobile-menu-overlay"></div>
+<nav class="mobile-menu" aria-label="Mobile navigation">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name">T&amp;B <span>Transport</span></div><div class="logo-tagline">Cargo &amp; Logistics</div></div></a>
+    <button class="mobile-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-building"></i> About Us</a>
+    <a href="services.html"><i class="fas fa-cogs"></i> Our Services</a>
+    <a href="fleet.html"><i class="fas fa-truck-moving"></i> Our Fleet</a>
+    <a href="gallery.html" class="active"><i class="fas fa-images"></i> Gallery</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+  </div>
+  <a href="index.html#quote" class="btn btn-primary mobile-quote-btn"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+</nav>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-contacts">
+      <span style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.35);padding:3px 10px;border-radius:9999px;font-size:0.74rem;color:#86efac;"><span class="live-dot"></span> 24/7 Dispatch Active</span>
+      <a href="mailto:tariqbrotherstransportcompany@gmail.com"><i class="fas fa-envelope"></i> tariqbrotherstransportcompany@gmail.com</a>
+      <a href="tel:+923018462935"><i class="fas fa-phone-alt"></i> +92 301 8462935</a>
+      <span><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</span>
+    </div>
+    <div class="top-bar-socials">
+      <a href="https://wa.me/923018462935" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-truck"></i></div>
+      <div class="logo-text">
+        <div class="logo-name">Tariq &amp; <span>Brothers</span></div>
+        <div class="logo-tagline">Transport Company · Est. 2005</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="fleet.html">Our Fleet</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://wa.me/923018462935" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:rgba(37,211,102,0.12);color:#15803d;border:1px solid rgba(37,211,102,0.35);border-radius:9999px;font-size:0.78rem;font-weight:700;white-space:nowrap;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="index.html#quote" class="btn btn-primary" style="font-size:0.8rem;padding:10px 18px;"><i class="fas fa-file-invoice"></i> Get Quote</a>
+      <button class="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner">
+  <img class="page-banner-bg" data-cms-img="gallery_banner" src="images/hero_ship_1795270495440.jpg" alt="Tariq and Brothers Operations Gallery" />
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Gallery</span></div>
+    <h1>Operations <span>Gallery</span></h1>
+    <p>Explore our heavy cargo trucks, container ships, air freight partners, and logistics warehousing across Pakistan &amp; Afghanistan.</p>
+  </div>
+</section>
+
+<section class="section bg-off-white">
+  <div class="container">
+    <div class="section-header center reveal">
+      <h2 class="section-title">Transport &amp; <span>Logistics Showcase</span></h2>
+      <div class="divider center"></div>
+      <p class="section-desc">Click any photo to view full screen. Filter by category below.</p>
+    </div>
+
+    <div class="gallery-filters" role="tablist" aria-label="Gallery category filter">
+      <button class="filter-btn active" data-filter="all">All Operations</button>
+      <button class="filter-btn" data-filter="trucks">Heavy Trucks</button>
+      <button class="filter-btn" data-filter="ports">Containers &amp; Ports</button>
+      <button class="filter-btn" data-filter="air">Air Freight</button>
+      <button class="filter-btn" data-filter="warehouse">Warehouses</button>
+    </div>
+
+    <div class="gallery-page-grid" id="gallery-filter-grid">
+      <div class="gallery-item reveal" data-cat="trucks">
+        <span class="gallery-cat-tag">Heavy Trucks</span>
+        <img data-cms-img="gallery_1" src="images/hero_truck_1795270472727.jpg" alt="Blue Heavy Duty Cargo Truck on Highway" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Heavy Duty Fleet</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="ports">
+        <span class="gallery-cat-tag">Containers &amp; Ports</span>
+        <img data-cms-img="gallery_4" src="images/fleet_container_truck.jpg" alt="Blue Container Truck at Port Yard" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Container Terminal Dispatch</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="ports">
+        <span class="gallery-cat-tag">Containers &amp; Ports</span>
+        <img data-cms-img="gallery_3" src="images/hero_ship_1795270495440.jpg" alt="Container Cargo Ship at Karachi Port" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Sea Freight &amp; Port Qasim</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="air">
+        <span class="gallery-cat-tag">Air Freight</span>
+        <img data-cms-img="gallery_2" src="images/hero_airplane_1795270485921.jpg" alt="Commercial Air Cargo Freighter" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Express Air Cargo</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="trucks">
+        <span class="gallery-cat-tag">Heavy Trucks</span>
+        <img data-cms-img="gallery_5" src="images/fleet_heavy_truck.jpg" alt="Long-Haul Semi Truck on Highway" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Highway Freight Corridor</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="trucks">
+        <span class="gallery-cat-tag">Heavy Trucks</span>
+        <img data-cms-img="gallery_7" src="images/service_afghan_transit.jpg" alt="Afghan Transit Cargo Mountain Route" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Afghan Transit Corridor</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="warehouse">
+        <span class="gallery-cat-tag">Warehouses</span>
+        <img data-cms-img="gallery_6" src="images/service_cargo_handling.jpg" alt="Bonded Logistics Warehouse Pallets" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Bonded Storage Hub</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="warehouse">
+        <span class="gallery-cat-tag">Warehouses</span>
+        <img data-cms-img="gallery_8" src="images/service_warehouse.jpg" alt="Distribution Center Aisles" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>Karachi Distribution Center</span></div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="air">
+        <span class="gallery-cat-tag">Air Freight</span>
+        <img data-cms-img="gallery_9" src="images/fleet_air_cargo.jpg" alt="Charter Air Logistics Flight" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i><span>International Air Charter</span></div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+      <button class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+      <img class="lightbox-img" src="" alt="" />
+      <button class="lightbox-nav lightbox-next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name" style="color:white;">Tariq &amp; <span>Brothers</span></div><div class="logo-tagline">Transport Company · Est. 2005</div></div></a>
+        <p>Karachi's premier transport and logistics company providing reliable freight solutions across Pakistan and Afghanistan since 2005.</p>
+        <div class="footer-socials"><a href="https://wa.me/923018462935" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="fleet.html">Our Fleet</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div></div>
+      <div class="footer-col"><h4>Our Services</h4><div class="footer-links"><a href="services.html#road-freight">Road Freight</a><a href="services.html#air-freight">Air Freight</a><a href="services.html#afghan-transit">Afghan Transit</a><a href="services.html#bonded">Bonded Carrier</a><a href="services.html#customs">Customs Clearance</a></div></div>
+      <div class="footer-col"><h4>Contact Info</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+923018462935">+92 301 8462935</a></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:tariqbrotherstransportcompany@gmail.com">tariqbrotherstransportcompany@gmail.com</a></div><div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>KPT Building, Maripur Road, Karachi</span></div></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">&copy; 2024 <a href="index.html">Tariq &amp; Brothers Transport Company</a>. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923018462935" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:28px;right:28px;z-index:9999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 6px 24px rgba(37,211,102,0.5);animation:float 3s ease-in-out infinite;"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        document.querySelectorAll('#gallery-filter-grid .gallery-item').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

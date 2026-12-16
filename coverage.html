@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Coverage | Tariq &amp; Brothers Transport Company</title>
+  <meta name="description" content="Tariq & Brothers Transport coverage: Karachi, Chaman, Kandahar, Torkham, Kabul, Port Qasim, Ghulam Khan and Khost." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .location-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(21,104,214,0.28);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+    .location-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      background: rgba(21,104,214,0.12);
+      box-shadow: 0 18px 40px rgba(0, 198, 255, 0.16);
+    }
+    .loc-img-wrap {
+      height: 150px;
+      position: relative;
+      overflow: hidden;
+    }
+    .loc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .location-card:hover .loc-img-wrap img { transform: scale(1.08); }
+    .loc-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.92), transparent 65%);
+    }
+    .loc-body { padding: 20px 20px 26px; }
+    .location-card h3 { font-family:var(--font-heading);font-size:1.25rem;font-weight:800;color:white;margin-bottom:4px; }
+    .location-card .country { font-size:0.82rem;color:var(--accent);margin-bottom:12px;font-weight:600; }
+    .location-card .loc-desc { font-size:0.82rem;color:rgba(255,255,255,0.68);line-height:1.6;margin-bottom:16px; }
+    .loc-num {
+      position:absolute;top:12px;right:12px;z-index:3;
+      width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--accent));
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:0.8rem;font-weight:800;color:white;box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    }
+    .loc-route-badge {
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(21,104,214,0.3);border:1px solid rgba(0,198,255,0.4);
+      color:var(--accent);font-size:0.72rem;font-weight:600;
+      padding:5px 12px;border-radius:var(--radius-full);
+    }
+    .locations-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+    @media(max-width:1024px){.locations-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:540px){.locations-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><span>T&amp;B</span> Transport</div><div class="loader-truck">🚛</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<div class="mobile-menu-overlay"></div>
+<nav class="mobile-menu" aria-label="Mobile navigation">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name">T&amp;B <span>Transport</span></div><div class="logo-tagline">Cargo &amp; Logistics</div></div></a>
+    <button class="mobile-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-building"></i> About Us</a>
+    <a href="services.html"><i class="fas fa-cogs"></i> Our Services</a>
+    <a href="fleet.html"><i class="fas fa-truck-moving"></i> Our Fleet</a>
+    <a href="coverage.html" class="active"><i class="fas fa-map-marker-alt"></i> Service Coverage</a>
+    <a href="gallery.html"><i class="fas fa-images"></i> Gallery</a>
+    <a href="track.html"><i class="fas fa-search-location"></i> Track Shipment</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+  </div>
+  <a href="index.html#quote" class="btn btn-primary mobile-quote-btn"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+</nav>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-contacts">
+      <a href="mailto:tariqbrotherstransportcompany@gmail.com"><i class="fas fa-envelope"></i> tariqbrotherstransportcompany@gmail.com</a>
+      <a href="tel:+923018462935"><i class="fas fa-phone-alt"></i> +92 301 8462935</a>
+      <span><i class="fas fa-map-marker-alt" style="color:var(--primary-light);"></i> Karachi, Pakistan</span>
+    </div>
+    <div class="top-bar-socials">
+      <a href="https://wa.me/923018462935" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-truck"></i></div>
+      <div class="logo-text">
+        <div class="logo-name">Tariq &amp; <span>Brothers</span></div>
+        <div class="logo-tagline">Transport Company · Est. 2005</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="fleet.html">Our Fleet</a>
+      <a href="coverage.html" class="active">Coverage</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="track.html">Track</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html#quote" class="btn btn-primary" style="font-size:0.8rem;padding:10px 16px;"><i class="fas fa-file-invoice"></i> Get Quote</a>
+      <button class="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner">
+  <img class="page-banner-bg" src="images/service_afghan_transit.jpg" alt="Pakistan Afghanistan Transport Corridors" />
+  <div class="container page-banner-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Service Coverage</span></div>
+    <h1>Our Service <span>Coverage</span></h1>
+    <p>Dedicated transport corridors connecting Pakistan's major seaports and trade hubs with Afghanistan's commercial centers.</p>
+  </div>
+</section>
+
+<!-- Interactive Route Map -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <h2 class="section-title white">Interactive <span style="color:var(--accent);">Transport Route Map</span></h2>
+      <div class="divider center"></div>
+      <p class="section-desc white">Animated route visualization across Karachi, Port Qasim, Chaman, Kandahar, Torkham, Kabul, Ghulam Khan, and Khost.</p>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:8px;">* Illustrations represent scheduled transport corridors and are not live flight tracking.</p>
+    </div>
+    <div class="map-layout">
+      <div id="route-map-container" class="reveal-left"></div>
+      <div class="route-info-panel reveal-right">
+        <h3><i class="fas fa-info-circle" style="color:var(--accent);"></i> Corridor Summary</h3>
+        <div class="route-card active" data-route="1">
+          <div class="route-card-header"><div class="route-dot" style="background:#1568D6;"></div><span class="route-name">Route 1 — Karachi to Kandahar</span></div>
+          <div class="route-stops"><div class="route-stop"><span class="stop-icon">📍</span> Karachi</div><div class="route-stop"><span class="stop-icon">→</span> Chaman Border</div><div class="route-stop"><span class="stop-icon">🏁</span> Kandahar, Afghanistan</div></div>
+          <div class="route-time"><i class="fas fa-clock"></i> Est. Transit: 2–3 Days</div>
+        </div>
+        <div class="route-card" data-route="2">
+          <div class="route-card-header"><div class="route-dot" style="background:#00c6ff;"></div><span class="route-name">Route 2 — Karachi to Kabul</span></div>
+          <div class="route-stops"><div class="route-stop"><span class="stop-icon">📍</span> Karachi</div><div class="route-stop"><span class="stop-icon">→</span> Torkham Border</div><div class="route-stop"><span class="stop-icon">🏁</span> Kabul, Afghanistan</div></div>
+          <div class="route-time"><i class="fas fa-clock"></i> Est. Transit: 3–4 Days</div>
+        </div>
+        <div class="route-card" data-route="3">
+          <div class="route-card-header"><div class="route-dot" style="background:#f0a500;"></div><span class="route-name">Route 3 — Port Qasim to Khost</span></div>
+          <div class="route-stops"><div class="route-stop"><span class="stop-icon">📍</span> Port Qasim</div><div class="route-stop"><span class="stop-icon">→</span> Ghulam Khan Crossing</div><div class="route-stop"><span class="stop-icon">🏁</span> Khost, Afghanistan</div></div>
+          <div class="route-time"><i class="fas fa-clock"></i> Est. Transit: 3–5 Days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-navy" style="padding-top:40px;">
+  <div class="container">
+    <div class="section-header center reveal" style="margin-bottom:48px;">
+      <h2 class="section-title white">Our <span style="color:var(--accent);">Service Points</span></h2>
+      <div class="divider center"></div>
+      <p class="section-desc white">From Karachi's ports to Afghanistan's major cities — we serve these key destinations.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal" data-delay="0">
+        <div class="loc-num">1</div>
+        <div class="loc-img-wrap"><img src="images/fleet_container_truck.jpg" alt="Karachi Head Office and Port Operations" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Karachi</h3>
+          <div class="country">Pakistan · Head Office</div>
+          <div class="loc-desc">Our headquarters and primary origin for all transport routes. Home to Karachi Port and container dispatch hubs.</div>
+          <span class="loc-route-badge"><i class="fas fa-route"></i> Route 1 &amp; 2 Origin</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="100">
+        <div class="loc-num">2</div>
+        <div class="loc-img-wrap"><img src="images/service_afghan_transit.jpg" alt="Chaman Border Crossing Freight" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Chaman</h3>
+          <div class="country">Pakistan · Border City</div>
+          <div class="loc-desc">Key border city connecting Pakistan to southern Afghanistan via the Friendship Gate border crossing.</div>
+          <span class="loc-route-badge"><i class="fas fa-route"></i> Route 1 Waypoint</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="200">
+        <div class="loc-num">3</div>
+        <div class="loc-img-wrap"><img src="images/hero_truck_1795270472727.jpg" alt="Kandahar Commercial Cargo Hub" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Kandahar</h3>
+          <div class="country">Afghanistan</div>
+          <div class="loc-desc">Afghanistan's second largest city and major commercial hub. Terminal point for Route 1 from Chaman.</div>
+          <span class="loc-route-badge"><i class="fas fa-flag-checkered"></i> Route 1 Destination</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="300">
+        <div class="loc-num">4</div>
+        <div class="loc-img-wrap"><img src="images/fleet_heavy_truck.jpg" alt="Torkham Border Corridor" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Torkham</h3>
+          <div class="country">Pakistan · Border Crossing</div>
+          <div class="loc-desc">The busiest Pakistan-Afghanistan border crossing point in Khyber Pakhtunkhwa province.</div>
+          <span class="loc-route-badge"><i class="fas fa-route"></i> Route 2 Waypoint</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="0">
+        <div class="loc-num">5</div>
+        <div class="loc-img-wrap"><img src="images/hero_airplane_1795270485921.jpg" alt="Kabul Air and Road Hub" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Kabul</h3>
+          <div class="country">Afghanistan · Capital</div>
+          <div class="loc-desc">Afghanistan's capital and largest city — the economic and political center of the country.</div>
+          <span class="loc-route-badge"><i class="fas fa-flag-checkered"></i> Route 2 Destination</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="100">
+        <div class="loc-num">6</div>
+        <div class="loc-img-wrap"><img src="images/hero_ship_1795270495440.jpg" alt="Port Qasim Sea Terminal" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Port Qasim</h3>
+          <div class="country">Pakistan · Sea Port</div>
+          <div class="loc-desc">Pakistan's second largest deep-sea port and major industrial gateway. Origin for Route 3 to Ghulam Khan.</div>
+          <span class="loc-route-badge"><i class="fas fa-route"></i> Route 3 Origin</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="200">
+        <div class="loc-num">7</div>
+        <div class="loc-img-wrap"><img src="images/service_cargo_handling.jpg" alt="Ghulam Khan Trade Corridor" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Ghulam Khan</h3>
+          <div class="country">Pakistan · Border Crossing</div>
+          <div class="loc-desc">Border crossing in North Waziristan connecting Pakistan to southeastern Afghanistan and Khost.</div>
+          <span class="loc-route-badge"><i class="fas fa-route"></i> Route 3 Waypoint</span>
+        </div>
+      </div>
+      <div class="location-card reveal" data-delay="300">
+        <div class="loc-num">8</div>
+        <div class="loc-img-wrap"><img src="images/service_warehouse.jpg" alt="Khost Logistics Terminal" loading="lazy" /></div>
+        <div class="loc-body">
+          <h3>Khost</h3>
+          <div class="country">Afghanistan</div>
+          <div class="loc-desc">Major city in southeastern Afghanistan and an important commercial hub near the Pakistan border.</div>
+          <span class="loc-route-badge"><i class="fas fa-flag-checkered"></i> Route 3 Destination</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:80px 0;text-align:center;">
+  <div class="container">
+    <h2 style="font-family:var(--font-heading);font-size:2.5rem;font-weight:800;color:white;margin-bottom:16px;">Ship to Any of Our Destinations</h2>
+    <p style="color:rgba(255,255,255,0.8);font-size:1.05rem;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;">Get a customized quote for your specific origin and destination.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="index.html#quote" class="btn btn-white btn-lg"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+      <a href="contact.html" class="btn btn-lg" style="border:2px solid rgba(255,255,255,0.4);color:white;background:transparent;border-radius:9999px;"><i class="fas fa-phone"></i> Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-truck"></i></div><div class="logo-text"><div class="logo-name" style="color:white;">Tariq &amp; <span>Brothers</span></div><div class="logo-tagline">Transport Company · Est. 2005</div></div></a>
+        <p>Karachi's premier transport and logistics company providing reliable freight solutions across Pakistan and Afghanistan since 2005.</p>
+        <div class="footer-socials"><a href="https://wa.me/923018462935" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="fleet.html">Our Fleet</a><a href="coverage.html">Coverage</a><a href="gallery.html">Gallery</a><a href="track.html">Track Shipment</a><a href="contact.html">Contact Us</a></div></div>
+      <div class="footer-col"><h4>Service Points</h4><div class="footer-links"><a href="#">Karachi</a><a href="#">Chaman</a><a href="#">Kandahar</a><a href="#">Torkham</a><a href="#">Kabul</a><a href="#">Port Qasim</a><a href="#">Ghulam Khan</a><a href="#">Khost</a></div></div>
+      <div class="footer-col"><h4>Contact Info</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+923018462935">+92 301 8462935</a></div><div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:tariqbrotherstransportcompany@gmail.com">tariqbrotherstransportcompany@gmail.com</a></div><div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>KPT Building, Maripur Road, Karachi</span></div></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">&copy; 2024 <a href="index.html">Tariq &amp; Brothers Transport Company</a>. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923018462935" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:28px;right:28px;z-index:9999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 6px 24px rgba(37,211,102,0.5);animation:float 3s ease-in-out infinite;"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js" defer></script>
+<script src="js/map.js" defer></script>
+</body>
+</html>
