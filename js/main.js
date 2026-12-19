@@ -18,10 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function initLoader() {
   const loader = document.getElementById('loading-screen');
   if (!loader) return;
+  const delay = window.innerWidth <= 768 ? 300 : 450;
   setTimeout(() => {
     loader.classList.add('hidden');
     document.body.style.overflow = '';
-  }, 950);
+  }, delay);
   document.body.style.overflow = 'hidden';
 }
 
@@ -46,24 +47,29 @@ function initMobileMenu() {
   const menu = document.querySelector('.mobile-menu');
   const overlay = document.querySelector('.mobile-menu-overlay');
   const closeBtn = document.querySelector('.mobile-menu-close');
-  if (!toggle) return;
+  if (!toggle || !menu) return;
 
   const openMenu = () => {
     menu.classList.add('open');
-    overlay.classList.add('open');
+    if (overlay) overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     toggle.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
   };
   const closeMenu = () => {
     menu.classList.remove('open');
-    overlay.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
     document.body.style.overflow = '';
     toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
   };
 
   toggle.addEventListener('click', openMenu);
   if (overlay) overlay.addEventListener('click', closeMenu);
   if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+  });
 
   // Close on nav link click
   document.querySelectorAll('.mobile-nav-links a').forEach(link => {
@@ -125,7 +131,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
     el.dataset.delay = el.dataset.delay || (i % 4) * 100;
